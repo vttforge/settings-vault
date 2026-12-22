@@ -15,7 +15,7 @@ on:
     branches:
       - main
     tags:
-      - 'v*'
+      - "v*"
   workflow_dispatch: {}
 
 permissions:
@@ -99,7 +99,7 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
           REPO: ${{ github.repository }}
-          PKG_ID: 'settings-vault'
+          PKG_ID: "settings-vault"
           VTTFORGE_MANIFEST_URL: https://github.com/${{ github.repository }}/releases/latest/download/module.json
         run: |
           export VTTFORGE_DOWNLOAD_URL="https://github.com/$REPO/releases/download/v$VERSION/$PKG_ID-{version}.zip"
@@ -120,7 +120,7 @@ jobs:
         if: steps.version.outputs.skip == 'false'
         env:
           VERSION: ${{ steps.version.outputs.version }}
-          PKG_ID: 'settings-vault'
+          PKG_ID: "settings-vault"
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
@@ -153,7 +153,7 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
           REPO: ${{ github.repository }}
-          PKG_ID: 'settings-vault'
+          PKG_ID: "settings-vault"
           TOKEN: ${{ secrets.FOUNDRY_RELEASE_TOKEN }}
         run: |
           if [ -z "$TOKEN" ]; then
