@@ -12,6 +12,7 @@
     "noEmit": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
+    "types": ["bun"],
     "allowImportingTsExtensions": false
   },
   "include": ["scripts/**/*"],
