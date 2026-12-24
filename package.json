@@ -10,8 +10,8 @@
     "build": "vttforge build",
     "dev": "vttforge dev",
     "e2e": "node e2e/live-check.mjs",
-    "format": "vttforge lint --fix",
-    "lint": "vttforge lint",
+    "format": "{ bun lint --no-script --fix; s=$?; bun fmt && exit $s; }",
+    "lint": "bun lint --no-script && bun fmt --check && vttforge audit",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
@@ -25,6 +25,8 @@
     "@vttforge/testing": "^0.15.0",
     "@vttforge/types": "^0.12.0",
     "@vttforge/vite-plugin": "^0.6.4",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
   },
